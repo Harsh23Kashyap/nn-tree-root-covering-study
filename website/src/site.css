@@ -1,0 +1,112 @@
+:root {
+  --sheet: #f7f4ee;
+  --ink: #1f1b16;
+  --muted: #574f45;
+  --alg2: #770325;
+  --metric: #4f5760;
+  --rule: #8a8174;
+  --hair: rgba(31, 27, 22, 0.1);
+  --row-on: #efe4dc;
+  --serif: "Hoefler Text", "Iowan Old Style", Georgia, serif;
+  --sans: Seravek, "Avenir Next", system-ui, sans-serif;
+  --mono: Menlo, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sheet: #17140f;
+    --ink: #ece6dc;
+    --muted: #b9b0a3;
+    --alg2: #f08aa2;
+    --metric: #a9b2bc;
+    --rule: #8d8478;
+    --hair: rgba(236, 230, 220, 0.12);
+    --row-on: #33231f;
+  }
+}
+
+body { background: var(--sheet); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.55; }
+.masthead, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 min(1.5rem, 4vw); }
+main { min-height: 100vh; }
+.masthead { padding-top: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.kicker { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.9375rem; }
+h1, h2, h3, .finding, .verdict, summary, .chart-title { font-variant-numeric: lining-nums; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.25; margin: 0; }
+h1 { font-size: max(1.25rem, min(1.75rem, 8vw)); max-width: 40ch; }
+h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.0625rem; font-weight: 600; margin: 1rem 0 0.25rem; }
+p { margin: 0 0 0.75rem; max-width: 68ch; }
+a { color: var(--alg2); }
+code { hyphens: manual; overflow-wrap: anywhere; }
+code, .num, .cid { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.875rem; }
+.skip { background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); }
+#status { color: var(--muted); font-size: 0.875rem; margin: 0.75rem 0; }
+#error { border: 1px solid var(--rule); padding: 1rem; margin: 1.5rem 0; }
+
+section { padding: 2rem 0; border-bottom: 1px solid var(--hair); }
+.lead { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60rem) { .lead { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; } }
+.lead-text h2 + p { margin-top: 0; }
+.lead-text h2:not(:first-child) { margin-top: 1.5rem; }
+.finding { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; }
+.example { border-left: 3px solid var(--alg2); padding: 0.25rem 0 0.25rem 1rem; margin-top: 1.25rem; }
+.action { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+.chart-wrap { margin: 0; padding: 1rem; border: 1px solid var(--hair); }
+figcaption { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; justify-content: space-between; margin-bottom: 0.5rem; }
+.chart-title { font-family: var(--serif); font-size: 1.0625rem; }
+.legend { color: var(--muted); font-size: 0.875rem; }
+.key { display: inline-block; width: 10px; height: 10px; margin: 0 0.25rem 0 0.5rem; vertical-align: baseline; }
+.key-alg2 { background: var(--alg2); border-radius: 50%; }
+.key-metric { background: var(--metric); }
+#chart svg { width: 100%; height: auto; display: block; }
+#chart .axis { stroke: var(--rule); stroke-width: 1; }
+#chart .grid { stroke: var(--hair); stroke-width: 1; }
+#chart .gap { stroke: var(--rule); stroke-width: 2; }
+#chart .dot-alg2 { fill: var(--alg2); }
+#chart .dot-metric { fill: var(--metric); }
+#chart text { font-family: var(--mono); font-size: 13px; fill: var(--muted); }
+#chart .klabel { fill: var(--ink); font-family: var(--sans); font-size: 14px; }
+#chart .val-alg2 { fill: var(--alg2); }
+#chart .val-metric { fill: var(--metric); }
+.chart-note { color: var(--muted); font-size: 0.9375rem; margin-top: 0.5rem; }
+
+.paper .stack-grid > div { border-top: 1px solid var(--rule); padding-top: 0.5rem; }
+.paper h3 { margin-top: 0.25rem; }
+
+.inspector:focus { outline: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; margin-bottom: 1rem; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+legend { font-weight: 600; margin-bottom: 0.5rem; width: 100%; }
+button, select { background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 0.5rem 0.875rem; cursor: pointer; }
+button:hover, select:hover { border-color: var(--ink); }
+button[aria-pressed="true"], button.primary { background: var(--alg2); color: var(--sheet); border-color: var(--alg2); }
+button:active { transform: scale(0.98); }
+button[disabled] { color: var(--muted); cursor: default; }
+.seed-label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+select { font-family: var(--mono); min-width: min(100%, 10rem); max-width: 100%; }
+.seed-pick { max-width: 100%; min-width: 0; }
+.verdict { font-family: var(--serif); font-size: 1.125rem; }
+table { border-collapse: collapse; width: 100%; min-width: 22rem; margin: 0.5rem 0 1rem; }
+caption { text-align: left; color: var(--muted); font-size: 0.875rem; padding-bottom: 0.25rem; }
+th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--hair); }
+thead th { font-weight: 600; border-bottom-color: var(--rule); }
+tr.on { background: var(--row-on); }
+.hit { color: var(--ink); }
+.miss { color: var(--alg2); font-weight: 600; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0 0.5rem; }
+#playstate { color: var(--muted); font-size: 0.875rem; min-width: 4rem; }
+#export { margin-left: auto; }
+.hint { color: var(--muted); font-size: 0.875rem; }
+dl.pair-list { margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+
+details { border-top: 1px solid var(--hair); padding: 0.25rem 0; }
+summary { cursor: pointer; display: flex; align-items: center; font-family: var(--serif); font-size: 1.0625rem; }
+details[open] > summary { margin-bottom: 0.5rem; }
+#claim-list { padding-left: 1.25rem; }
+#claim-list li { margin-bottom: 0.5rem; max-width: 72ch; }
+.clabel { color: var(--muted); font-size: 0.875rem; }
+
+footer { padding-top: 1.5rem; padding-bottom: 3rem; color: var(--muted); font-size: 0.875rem; }
+footer p { margin: 0 0 0.25rem; }

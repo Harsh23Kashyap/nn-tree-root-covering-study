@@ -1,0 +1,200 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/trees.jsonl": "488a0b513943eab36de78709ff4c47b8930440e89eae9c6bc7fd041fbeebb39f",
+  "results/extension/summary.json": "522f02766bd3650753823d921c9585e2aede41ab72d414bcc5839a43c6326f32",
+  "results/receipts/extension-run.json.gz": "f04776a35d727d2379812837f813efc3a689c697ba689c08d057c5e0d032c45d"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count is 3000",
+   "ok": true,
+   "detail": "3000 rows"
+  },
+  {
+   "name": "seeds are exactly 1,000,000 to 1,002,999 in order",
+   "ok": true,
+   "detail": "first [1000000], last [1002999]"
+  },
+  {
+   "name": "no seed from the development slice 0 to 1999",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "miss flags are 0 or 1",
+   "ok": true,
+   "detail": "0 bad"
+  },
+  {
+   "name": "Algorithm 2 set size between 0 and 3k",
+   "ok": true,
+   "detail": "0 bad"
+  },
+  {
+   "name": "empty sets count as misses for both rules",
+   "ok": true,
+   "detail": "empty sets by k: {1: 88, 2: 0, 3: 0}"
+  },
+  {
+   "name": "uncovered share in [0, 1]",
+   "ok": true,
+   "detail": "0 bad"
+  },
+  {
+   "name": "share times set size is a whole count",
+   "ok": true,
+   "detail": "0 bad"
+  },
+  {
+   "name": "n_uncovered within 0 to n = 2000",
+   "ok": true,
+   "detail": "0 bad"
+  },
+  {
+   "name": "summary block 1 matches recomputation",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "summary block 2 matches recomputation",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "summary block 3 matches recomputation",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "summary block mechanism matches recomputation",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "identity k=1: difference equals (metric only - Algorithm 2 only) / n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity k=1: difference equals the difference of the two rates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity k=2: difference equals (metric only - Algorithm 2 only) / n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity k=2: difference equals the difference of the two rates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity k=3: difference equals (metric only - Algorithm 2 only) / n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity k=3: difference equals the difference of the two rates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: mechanism hit + miss counts equal 3000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: mechanism miss count equals k=2 metric misses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant floor: at least 30 discordant trees at k=2",
+   "ok": true,
+   "detail": "222"
+  },
+  {
+   "name": "receipt exit code 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "receipt input hash of src/nntree.py equals the seal and the file now",
+   "ok": true,
+   "detail": "819f1c0a2dd7"
+  },
+  {
+   "name": "receipt input hash of scripts/run_extension.py equals the seal and the file now",
+   "ok": true,
+   "detail": "fd8ac7ccf9fb"
+  },
+  {
+   "name": "receipt stdout summary equals summary.json",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 10 and 11",
+   "rejected": true
+  },
+  {
+   "name": "score change: alter one k=2 uncovered share",
+   "rejected": true
+  },
+  {
+   "name": "membership change: replace one cohort seed with a development seed",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop the last tree",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one Algorithm 2 hit at k=2 set to a miss",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one metric-rule miss at k=2 set to a hit",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.04,
+  "primary_ci95": [
+   0.030369759755035954,
+   0.04963024024496405
+  ],
+  "primary_discordant": [
+   51,
+   171
+  ],
+  "primary_mcnemar_p": 2.4446904930370525e-16,
+  "miss_counts": {
+   "1": {
+    "alg2": 709,
+    "metric": 829
+   },
+   "2": {
+    "alg2": 73,
+    "metric": 193
+   },
+   "3": {
+    "alg2": 7,
+    "metric": 86
+   }
+  },
+  "mechanism": {
+   "metric_uncovered_share_when_hit": 0.8230613941337134,
+   "metric_uncovered_share_when_miss": 0.8497409326424871,
+   "n_hit": 2807,
+   "n_miss": 193
+  },
+  "n": 3000
+ }
+}

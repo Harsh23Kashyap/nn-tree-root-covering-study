@@ -1,0 +1,20 @@
+{
+ "1": {
+  "algorithm2_only_miss": 70,
+  "metric_only_miss": 148,
+  "both_miss": 404,
+  "n": 2000
+ },
+ "2": {
+  "algorithm2_only_miss": 35,
+  "metric_only_miss": 117,
+  "both_miss": 13,
+  "n": 2000
+ },
+ "3": {
+  "algorithm2_only_miss": 0,
+  "metric_only_miss": 67,
+  "both_miss": 1,
+  "n": 2000
+ }
+}

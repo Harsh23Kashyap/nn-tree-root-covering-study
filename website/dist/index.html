@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Finding the root of a nearest neighbour tree: does the covering step matter?</title>
+  <meta name="description" content="An independent study of Algorithm 2 from Finding the root in random nearest neighbor trees, with a case inspector over the cohort trees.">
+  <script type="module" crossorigin src="/nn-tree-root-covering-study/assets/main-D5IvS6bH.js"></script>
+  <link rel="stylesheet" crossorigin href="/nn-tree-root-covering-study/assets/main-BuYHh0oC.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of arXiv 2411.14336v1</p>
+    <h1>Finding the root of a nearest neighbour tree on the circle</h1>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q-head">
+        <div class="lead-text">
+          <h2 id="q-head">The question</h2>
+          <p>Points land one at a time, uniformly on a circle, and each joins its nearest earlier point. Looking only at the finished tree, which few vertices should you name so that the first point is among them? The paper proves a small set suffices. We asked how much of that comes from one step of its method, the covering step, when the budget is small.</p>
+          <h2 id="finding-head">At k = 2, on 3000 cohort trees with n = 2000</h2>
+          <p class="finding" data-claim="C1"></p>
+          <p data-claim="C2"></p>
+          <h3>Control at k = 2: same tree, same set size, no covering step</h3>
+          <p data-claim="C3"></p>
+          <div class="example">
+            <p id="example-text"></p>
+            <a class="action" href="#inspector" id="example-link">Inspect this tree</a>
+          </div>
+        </div>
+        <figure class="chart-wrap" aria-labelledby="chart-cap">
+          <figcaption id="chart-cap">
+            <span class="chart-title">Misses out of 3000 cohort trees, k = 1 to 3</span>
+            <span class="legend"><span class="key key-alg2" aria-hidden="true"></span>Algorithm 2 <span class="key key-metric" aria-hidden="true"></span>Metric rule at the same size</span>
+          </figcaption>
+          <div id="chart"></div>
+          <p class="chart-note" data-claim="C5"></p>
+        </figure>
+      </section>
+
+      <section class="paper" aria-labelledby="paper-head">
+        <h2 id="paper-head">The paper: what it set out to do</h2>
+        <div class="stack-grid">
+          <div>
+            <h3>Goal</h3>
+            <p>Brandenberger, Marcussen, Mossel and Sudan study the nearest neighbour tree on the circle. Given the tree with its positions but not the arrival order, they want a set of vertices that holds the root with probability at least 1 minus eps, where the set size depends on eps and not on the number of vertices n.</p>
+          </div>
+          <div>
+            <h3>Method, in plain terms</h3>
+            <p>Each edge covers the arc between its two ends. A vertex that no arc covers is uncovered, and the uncovered vertices form a path that contains the root. Algorithm 2 keeps only uncovered edges longer than 1/(5k) and takes uncovered vertices within k steps of them, at most 3k in all. Restricting to uncovered vertices is the covering step.</p>
+          </div>
+          <div>
+            <h3>What it proves</h3>
+            <p>In one dimension, a set of order log(1/eps) / log log(1/eps) is enough, and no smaller order works. The result is a proof. The paper reports no experiment for this case and leaves the constant C unstated.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="repro" aria-labelledby="repro-head">
+        <h2 id="repro-head">Our reproduction on the development slice of 2000 trees</h2>
+        <p>With no published numbers to match, we rebuilt Algorithm 2 in NumPy and checked the proved statements on separate development trees, against tolerances written before the run.</p>
+        <p data-claim="C11"></p>
+        <p>How close: within those tolerances. This checks the shape of the bound, not a published rate.</p>
+      </section>
+
+      <section id="inspector" class="inspector" aria-labelledby="insp-head" tabindex="-1">
+        <h2 id="insp-head">Case inspector: one cohort tree at k = 1, 2 and 3</h2>
+        <p>Pick an outcome at k = 2, then a tree. The table shows whether each rule kept the root at each budget. Values are the validated per-tree rows of the sealed run.</p>
+        <div class="controls">
+          <fieldset class="groups">
+            <legend>Trees where, at k = 2</legend>
+            <button type="button" data-group="metric_only" aria-pressed="true">Only the metric rule missed</button>
+            <button type="button" data-group="alg2_only" aria-pressed="false">Only Algorithm 2 missed</button>
+            <button type="button" data-group="both_miss" aria-pressed="false">Both missed</button>
+            <button type="button" data-group="both_hit" aria-pressed="false">Both kept the root</button>
+          </fieldset>
+          <div class="seed-pick">
+            <label class="seed-label" for="seed">Tree (seed)</label>
+            <select id="seed"></select>
+          </div>
+        </div>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+        <div class="scroll-region" role="region" aria-label="Per-budget results for the chosen tree" tabindex="0">
+          <table id="case">
+            <caption>Root in the returned set, by budget k</caption>
+            <thead><tr><th scope="col">Budget k</th><th scope="col">Set size</th><th scope="col">Algorithm 2</th><th scope="col">Metric rule</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <dl class="pair-list" id="facts"></dl>
+        <div class="row-actions">
+          <button type="button" id="play">Step through k</button>
+          <button type="button" id="pause">Pause</button>
+          <span id="playstate" aria-live="polite">paused</span>
+          <button type="button" id="export" class="primary">Download case record</button>
+        </div>
+        <p class="hint">The record carries the package version, the data sha256 and the claim ids. <code>python3 website/tools/check_export.py &lt;file&gt;</code> accepts it only if it matches the validated cohort row.</p>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-head">
+        <h2 id="more-head">Details</h2>
+        <details>
+          <summary>Our extension and its result, k = 1 to 3</summary>
+          <p>The extension compares Algorithm 2 with the metric rule from the paper's warm-up (endpoints of the longest edges of the whole tree), given the same tree and the same set size. Only the covering step differs.</p>
+          <h3>At k = 1 and at k = 3</h3>
+          <p data-claim="C4"></p>
+          <h3>At k = 3 only</h3>
+          <p data-claim="C6"></p>
+          <h3>Mechanism check at k = 2</h3>
+          <p data-claim="C7"></p>
+          <h3>At k = 1 only</h3>
+          <p data-claim="C10"></p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p data-claim="C12"></p>
+          <p>The two order choices are ours: longest long edge first, nearest vertex first, left before right on ties. The paper leaves them open, and other orders may give other rates. The development slice had shown the direction of the primary comparison before the seal. The cohort seeds were fixed and disjoint from that slice.</p>
+          <p data-claim="C13"></p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p data-claim="C8"></p>
+          <p data-claim="C9"></p>
+          <p>Each claim on this page is rendered from claims.json with its evidence label.</p>
+          <ul id="claim-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Brandenberger, Marcussen, Mossel, Sudan, "Finding the root in random nearest neighbor trees", <a href="https://arxiv.org/abs/2411.14336v1">arXiv 2411.14336v1</a>, CC BY 4.0.</li>
+            <li>Code, trees and results are our own reimplementation. The paper releases no code.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Finding the root in random nearest neighbor trees"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/nn-tree-root-covering-study">Source and supplied research evidence</a></p></body>
+</html>

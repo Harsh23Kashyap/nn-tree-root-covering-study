@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/case-1000020.json"
+exit 0
+ACCEPT seed 1000020: export matches the validated cohort row and data sha256 0565bd786652
+

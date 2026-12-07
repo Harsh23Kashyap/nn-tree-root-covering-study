@@ -1,0 +1,34 @@
+{
+  "paper": {"title": "Finding the root in random nearest neighbor trees", "version": "arXiv 2411.14336v1", "url": "https://arxiv.org/abs/2411.14336v1", "pdf_sha256": "673ad5ae2320d66809e79bb4f6c4f6d23c4ed2eb174562ef91da92a47f6fdbbd"},
+  "depth": "express",
+  "pages_total": 22,
+  "pages_read": 14,
+  "pages_skimmed": 8,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 20, 21],
+  "pages_skimmed_list": [13, 14, 15, 16, 17, 18, 19, 22],
+  "sections_read": [
+    "Abstract",
+    "1 Introduction (model, root finding definition, Theorems 1.1 and 1.2)",
+    "1.1 Challenges and proof ideas",
+    "1.2 Related work",
+    "1.3 Notation",
+    "1.4 Organization",
+    "2 Warm-up: Metric root finding (Algorithm 1, Lemma 2.1)",
+    "3.1 Structural aspects of the 1-NN tree (Lemmas 3.1 and 3.2)",
+    "3.2 Algorithm and upper bound on the confidence set size (Algorithm 2, Lemma 3.3)",
+    "3.3 Lower bound on the confidence set size",
+    "6 Conclusion and open questions",
+    "7 Acknowledgements"
+  ],
+  "sections_skimmed": ["4 Embedded root finding in a thin 2D strip", "5 Embedded root finding in higher dimensions", "References"],
+  "figures_total": 7,
+  "figures_inspected": ["Figure 1 (visuals/1d-uncovered-nodes.png, viewed as image)", "Figure 2 (visuals/1d-returned-set.png, viewed as image)", "Figure 3 (visuals/1d-lowerbound.png, viewed as image)"],
+  "tables_total": 0,
+  "code": {"repo": "", "commit": "", "license": "", "files_read": [], "note": "No code released; the arXiv source bundle holds only TeX, bib, a style file and 7 PNG figures."},
+  "excluded": [{"path": "Sections 4 and 5, Figures 4 to 7", "reason": "thin-strip and d >= 2 results are not the reproduced result; skimmed only, nothing claimed from them"}],
+  "open_questions": [
+    "Lemma 3.3 leaves the constant C unspecified; which k makes the empirical miss rate fall under eps for eps from 0.1 to 0.001?",
+    "Algorithm 2 says 'while |H| <= 3k' in its statement and 'of size less than 3k' in Step 2; the order in which long edges are processed when the cap binds is not specified.",
+    "Edge length and the covered interval I_e are taken as the shorter torus arc between the endpoints; the text implies this through the torus metric but does not spell it out for wrap-around edges."
+  ]
+}

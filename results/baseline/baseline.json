@@ -1,0 +1,127 @@
+{
+ "n_vertices": 2000,
+ "n_trees": 2000,
+ "seeds": [
+  0,
+  1999
+ ],
+ "structure_failures": 0,
+ "uncovered_count": {
+  "mean": 22.4085,
+  "min": 14,
+  "max": 35
+ },
+ "arrival": {
+  "1": {
+   "n": 2000,
+   "censored": 0,
+   "mean": 2.0,
+   "se": 0.0,
+   "closed_form": 2.0,
+   "z": NaN
+  },
+  "2": {
+   "n": 2000,
+   "censored": 0,
+   "mean": 3.3985,
+   "se": 0.019926048245935513,
+   "closed_form": 3.3862943611198904,
+   "z": 0.6125468898530442
+  },
+  "3": {
+   "n": 2000,
+   "censored": 0,
+   "mean": 5.254,
+   "se": 0.03912169799007724,
+   "closed_form": 5.308106416792696,
+   "z": -1.3830283339547227
+  },
+  "4": {
+   "n": 2000,
+   "censored": 0,
+   "mean": 7.9825,
+   "se": 0.07437985652398278,
+   "closed_form": 7.972303632704132,
+   "z": 0.13708506270888482
+  }
+ },
+ "algorithm2": {
+  "1": {
+   "misses": 474,
+   "miss_rate": 0.237,
+   "max_size": 3,
+   "size_violations": 0,
+   "step_to_next": {
+    "mean_diff": -0.213,
+    "se": 0.009157370185503978
+   }
+  },
+  "2": {
+   "misses": 48,
+   "miss_rate": 0.024,
+   "max_size": 6,
+   "size_violations": 0,
+   "step_to_next": {
+    "mean_diff": -0.0235,
+    "se": 0.0033881580257425574
+   }
+  },
+  "3": {
+   "misses": 1,
+   "miss_rate": 0.0005,
+   "max_size": 9,
+   "size_violations": 0,
+   "step_to_next": {
+    "mean_diff": 0.0,
+    "se": 0.0
+   }
+  },
+  "4": {
+   "misses": 1,
+   "miss_rate": 0.0005,
+   "max_size": 12,
+   "size_violations": 0,
+   "step_to_next": {
+    "mean_diff": -0.0005,
+    "se": 0.0005
+   }
+  },
+  "5": {
+   "misses": 0,
+   "miss_rate": 0.0,
+   "max_size": 15,
+   "size_violations": 0,
+   "step_to_next": {
+    "mean_diff": 0.0,
+    "se": 0.0
+   }
+  },
+  "6": {
+   "misses": 0,
+   "miss_rate": 0.0,
+   "max_size": 18,
+   "size_violations": 0,
+   "step_to_next": {
+    "mean_diff": 0.0,
+    "se": 0.0
+   }
+  },
+  "7": {
+   "misses": 0,
+   "miss_rate": 0.0,
+   "max_size": 21,
+   "size_violations": 0,
+   "step_to_next": {
+    "mean_diff": 0.0,
+    "se": 0.0
+   }
+  },
+  "8": {
+   "misses": 0,
+   "miss_rate": 0.0,
+   "max_size": 24,
+   "size_violations": 0
+  }
+ },
+ "seconds": 13.9
+}

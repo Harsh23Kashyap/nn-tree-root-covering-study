@@ -1,0 +1,18 @@
+{
+ "pairs": [
+  {"name": "light ink on sheet", "fg": "#1f1b16", "bg": "#f7f4ee", "kind": "text"},
+  {"name": "light muted on sheet", "fg": "#574f45", "bg": "#f7f4ee", "kind": "text"},
+  {"name": "light accent on sheet", "fg": "#770325", "bg": "#f7f4ee", "kind": "text"},
+  {"name": "light metric on sheet", "fg": "#4f5760", "bg": "#f7f4ee", "kind": "text"},
+  {"name": "light sheet on accent", "fg": "#f7f4ee", "bg": "#770325", "kind": "text"},
+  {"name": "light rule line", "fg": "#8a8174", "bg": "#f7f4ee", "kind": "ui"},
+  {"name": "light row highlight text", "fg": "#1f1b16", "bg": "#efe4dc", "kind": "text"},
+  {"name": "dark ink on sheet", "fg": "#ece6dc", "bg": "#17140f", "kind": "text"},
+  {"name": "dark muted on sheet", "fg": "#b9b0a3", "bg": "#17140f", "kind": "text"},
+  {"name": "dark accent on sheet", "fg": "#f08aa2", "bg": "#17140f", "kind": "text"},
+  {"name": "dark metric on sheet", "fg": "#a9b2bc", "bg": "#17140f", "kind": "text"},
+  {"name": "dark sheet on accent", "fg": "#17140f", "bg": "#f08aa2", "kind": "text"},
+  {"name": "dark rule line", "fg": "#8d8478", "bg": "#17140f", "kind": "ui"},
+  {"name": "dark row highlight text", "fg": "#ece6dc", "bg": "#33231f", "kind": "text"}
+ ]
+}

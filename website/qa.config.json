@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-130-case"],
+  "steps": [
+    {"name": "choose only Algorithm 2 missed", "actions": [{"click": "[data-group=alg2_only]"}], "expect": [{"text": ["#verdict", "Tree 1000030 at k = 2: Algorithm 2 missed the root and the metric rule kept the root"]}]},
+    {"name": "select a second tree", "actions": [{"select": ["#seed", "1000035"]}], "expect": [{"text": ["#verdict", "Tree 1000035"]}, {"text": ["#facts", "24"]}]},
+    {"name": "back to metric rule misses", "actions": [{"click": "[data-group=metric_only]"}], "expect": [{"text": ["#verdict", "Algorithm 2 kept the root and the metric rule missed the root"]}]},
+    {"name": "open the extension details", "actions": [{"click": "details:first-of-type summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

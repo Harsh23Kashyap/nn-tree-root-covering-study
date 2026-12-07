@@ -1,0 +1,14 @@
+{
+ "1": {
+  "control_only_miss": 0,
+  "extension_only_miss": 0,
+  "both_miss": 474,
+  "n": 2000
+ },
+ "2": {
+  "control_only_miss": 0,
+  "extension_only_miss": 0,
+  "both_miss": 48,
+  "n": 2000
+ }
+}

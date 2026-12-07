@@ -1,0 +1,30 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked uv environment (environment/.venv, numpy 2.3.5 from uv.lock), no new build; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1; new output directory results/rerun/",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 python3 -B -m prt heavy -- env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 ./environment/.venv/bin/python -B ./scripts/rerun_clean.py",
+  "python3 -B validate/compare_rerun.py"
+ ],
+ "compared": [
+  "results/extension/trees.jsonl: every field of every row",
+  "results/extension/summary.json: every field except seconds"
+ ],
+ "excluded_fields": [
+  "summary.seconds (wall clock)"
+ ],
+ "tolerances": {
+  "trees.jsonl": "exact",
+  "summary.json": "exact"
+ },
+ "hashes": {
+  "results/extension/trees.jsonl": "488a0b513943eab36de78709ff4c47b8930440e89eae9c6bc7fd041fbeebb39f",
+  "results/rerun/trees.jsonl": "488a0b513943eab36de78709ff4c47b8930440e89eae9c6bc7fd041fbeebb39f"
+ },
+ "rows_compared": 3000,
+ "seconds": {
+  "sealed": 26.0,
+  "rerun": 27.3
+ },
+ "matched": true,
+ "differences": []
+}
